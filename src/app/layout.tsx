@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import AppHeader from "@/components/layout/AppHeader";
+import AppHeader from "@/shared/layout/AppHeader";
 
 const NanumSquare = localFont({
   src: [
