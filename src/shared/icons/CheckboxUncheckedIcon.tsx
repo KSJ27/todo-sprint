@@ -2,7 +2,6 @@ import type { IconProps } from "./types";
 
 export default function CheckboxUncheckedIcon({
   size = 32,
-  color = "white",
   className,
 }: IconProps) {
   return (
@@ -13,7 +12,6 @@ export default function CheckboxUncheckedIcon({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      style={{ color }}
     >
       <title>unchecked checkbox</title>
       <circle
@@ -21,8 +19,8 @@ export default function CheckboxUncheckedIcon({
         cy="16"
         r="15"
         fill="#FEFCE8"
-        stroke="currentColor"
-        stroke-width="2"
+        stroke="#0F172A"
+        strokeWidth="2"
       />
     </svg>
   );

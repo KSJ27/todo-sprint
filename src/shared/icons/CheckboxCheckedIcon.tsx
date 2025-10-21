@@ -20,9 +20,9 @@ export default function CheckboxCheckedIcon({
       <path
         d="M8 16.2857L13.8182 22L24 12"
         stroke="currentColor"
-        stroke-width="4"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
