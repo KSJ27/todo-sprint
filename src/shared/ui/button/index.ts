@@ -1,3 +1,4 @@
+import Button from "./Button";
 import IconButton from "./IconButton";
 
-export default { IconButton };
+export default { Button, IconButton };
