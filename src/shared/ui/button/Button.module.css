@@ -41,3 +41,18 @@
   width: 168px;
   height: 56px;
 }
+
+.hideTextOnMobile .buttonText {
+  display: inline;
+}
+
+@media (max-width: 640px) {
+  .hideTextOnMobile.s_md {
+    width: 56px;
+    height: 56px;
+  }
+
+  .hideTextOnMobile .buttonText {
+    display: none;
+  }
+}
