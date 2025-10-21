@@ -5,6 +5,7 @@
   align-items: center;
   justify-content: center;
   background-color: var(--background);
+  border-bottom: solid 1px var(--slate-200);
 }
 
 .headerContent {
