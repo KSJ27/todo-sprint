@@ -1,10 +1,14 @@
+import AddButton from "@/features/home/components/AddButton";
+import TextInput from "@/shared/ui/input/TextInput";
 import styles from "./page.module.css";
 
 export default function Home() {
   return (
     <main className="pageContainer">
-      <div className={styles.bold}>hello world 안녕</div>
-      <div className={styles.med}>hello world 안녕</div>
+      <form className={styles.form}>
+        <TextInput placeholder="할 일을 입력해주세요" />
+        <AddButton />
+      </form>
     </main>
   );
 }

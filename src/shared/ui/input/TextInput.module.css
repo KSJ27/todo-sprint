@@ -1,0 +1,22 @@
+.input {
+  background-color: var(--slate-100);
+  color: var(--slate-900);
+  font-weight: 400;
+  font-size: 16px;
+  border-width: 2px;
+  border-style: solid;
+  border-radius: 24px;
+  border-color: var(--slate-900);
+  box-shadow: 2px 2px var(--slate-900);
+  flex: 1;
+  height: 56px;
+  text-indent: 16px;
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--slate-400);
+}
+.input:focus {
+  box-shadow: none;
+}

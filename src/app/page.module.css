@@ -1,9 +1,15 @@
-.bold {
-  font-size: 2rem;
-  font-weight: 700;
+.form {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+  padding: 10px;
 }
 
-.reg {
-  font-size: 1rem;
-  font-weight: 400;
+@media (min-width: 640px) {
+  .form {
+    gap: 16px;
+  }
 }
