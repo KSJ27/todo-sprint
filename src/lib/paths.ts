@@ -2,7 +2,7 @@ export const paths = {
   home: "/",
   items: {
     list: "/items",
-    detail: (itemId: string) => `/items/${itemId}`,
+    detail: (itemId: number) => `/items/${itemId}`,
   },
 } as const;
 

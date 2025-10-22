@@ -1,5 +1,7 @@
 "use client";
 import clsx from "clsx";
+import Link from "next/link";
+import { paths } from "@/lib/paths";
 import type { Item } from "@/lib/types";
 import CheckboxCheckedIcon from "@/shared/icons/CheckboxCheckedIcon";
 import CheckboxUncheckedIcon from "@/shared/icons/CheckboxUncheckedIcon";
@@ -32,7 +34,9 @@ export default function TodoItem({
           <CheckboxUncheckedIcon size={32} />
         )}
       </label>
-      <span className={styles.memo}>{item.name}</span>
+      <Link href={paths.items.detail(item.id)} className={styles.memo}>
+        {item.name}
+      </Link>
       {item.memo && <span className={styles.description}>{item.memo}</span>}
     </li>
   );
