@@ -3,7 +3,11 @@ import Image from "next/image";
 import { useState } from "react";
 import AddButton from "@/features/home/components/AddButton";
 import TodoItem from "@/features/home/components/TodoItem";
-import { useCreateItem, useItems, useToggleItem } from "@/hooks/useItems";
+import {
+  useCreateItem,
+  useItems,
+  useToggleItem,
+} from "@/shared/hooks/useItems";
 import TextInput from "@/shared/ui/input/TextInput";
 import styles from "./page.module.css";
 
