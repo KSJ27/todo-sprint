@@ -1,0 +1,139 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+
+  max-width: 1044px;
+}
+
+@media (min-width: 1024px) {
+  .flex {
+    flex-direction: column;
+  }
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  font-weight: 700;
+  border: 2px solid var(--slate-900);
+  border-radius: 24px;
+  width: 100%;
+
+  padding: 16px 0;
+
+  h1 {
+    text-decoration: underline;
+    font-size: 20px;
+  }
+}
+
+.completed {
+  background-color: var(--violet-100);
+}
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .editor {
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .editor {
+    flex-direction: row;
+  }
+}
+
+.imagePreview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  height: 311px;
+  width: 100%;
+  border: 2px dashed var(--slate-300);
+  background: var(--slate-50);
+}
+
+@media (min-width: 1024px) {
+  .imagePreview {
+    max-width: 384px;
+  }
+}
+
+.floatingButton {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+}
+
+.memo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background-image: url("/images/memo.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  border-radius: 24px;
+  height: 311px;
+  padding: 24px 16px;
+  width: 100%;
+
+  span {
+    color: var(--amber-800);
+    font-weight: 800;
+  }
+
+  div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    width: 100%;
+
+    textarea {
+      height: auto;
+      min-height: 1.5em;
+      max-height: 229px;
+      width: 100%;
+      border: none;
+      background: transparent;
+      resize: none;
+      outline: none;
+      font-family: inherit;
+      font-size: inherit;
+      text-align: center;
+    }
+  }
+}
+
+.buttonContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .buttonContainer {
+    gap: 16px;
+    justify-content: flex-end;
+  }
+}

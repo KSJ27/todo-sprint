@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
-import AddButton from "@/features/home/components/AddButton";
+import AddItemButton from "@/features/home/components/AddItemButton";
 import TodoItem from "@/features/home/components/TodoItem";
 import {
   useCreateItem,
@@ -69,7 +69,7 @@ export default function Home() {
           onChange={(e) => setNewItemName(e.target.value)}
           disabled={createItemMutation.isPending}
         />
-        <AddButton
+        <AddItemButton
           disabled={!newItemName.trim() || createItemMutation.isPending}
         />
       </form>
