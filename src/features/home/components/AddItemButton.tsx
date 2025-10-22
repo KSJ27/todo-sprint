@@ -1,14 +1,13 @@
 import PlusIcon from "@/shared/icons/PlusIcon";
 import Button from "@/shared/ui/button/Button";
-import buttonStyles from "@/shared/ui/button/Button.module.css";
 
-export default function AddButton({
+export default function AddItemButton({
   disabled = false,
 }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <Button
-      className={disabled ? buttonStyles.v_secondary : buttonStyles.v_primary}
       disabled={disabled}
+      variant={disabled ? "secondary" : "primary"}
       hideTextOnMobile={true}
       leadingIcon={<PlusIcon color={disabled ? "var(--slate-900)" : "white"} />}
     >

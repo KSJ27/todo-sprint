@@ -33,12 +33,13 @@
 }
 
 .v_accent {
-  background-color: var(--lime-300);
+  background-color: var(--lime-100);
   color: var(--slate-900);
 }
 
 .s_md {
-  width: 168px;
+  width: 100%;
+  max-width: 168px;
   height: 56px;
 }
 

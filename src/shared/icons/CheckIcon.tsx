@@ -1,6 +1,6 @@
 import type { IconProps } from "./types";
 
-export default function Check({
+export default function CheckIcon({
   size = 16,
   color = "var(--slate-500)",
   className,
