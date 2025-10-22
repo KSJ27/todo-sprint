@@ -1,41 +1,39 @@
 "use client";
 import clsx from "clsx";
+import type { Item } from "@/lib/types";
 import CheckboxCheckedIcon from "@/shared/icons/CheckboxCheckedIcon";
 import CheckboxUncheckedIcon from "@/shared/icons/CheckboxUncheckedIcon";
-import styles from "./TOdoItem.module.css";
+import styles from "./TodoItem.module.css";
 
 interface TodoItemProps {
-  memo?: string;
-  isCompleted: boolean;
-  onChange?: (checked: boolean) => void;
+  item: Item;
+  onToggle: () => void;
+  isToggling?: boolean;
 }
 
 export default function TodoItem({
-  memo,
-  isCompleted,
-  onChange,
+  item,
+  onToggle,
+  isToggling = false,
 }: TodoItemProps) {
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const checked = e.target.checked;
-    onChange?.(checked);
-  };
-
   return (
-    <li className={clsx(styles.todoItem, isCompleted && styles.completed)}>
+    <li className={clsx(styles.todoItem, item.isCompleted && styles.completed)}>
       <label className={styles.checkbox}>
         <input
           type="checkbox"
-          checked={isCompleted}
-          onChange={handleChange}
+          checked={item.isCompleted}
+          onChange={onToggle}
+          disabled={isToggling}
           className={styles.hiddenInput}
         />
-        {isCompleted ? (
+        {item.isCompleted ? (
           <CheckboxCheckedIcon size={32} />
         ) : (
           <CheckboxUncheckedIcon size={32} />
         )}
       </label>
-      <span className={styles.memo}>{memo}</span>
+      <span className={styles.memo}>{item.name}</span>
+      {item.memo && <span className={styles.description}>{item.memo}</span>}
     </li>
   );
 }
