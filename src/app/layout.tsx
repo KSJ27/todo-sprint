@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import AppHeader from "@/shared/layout/AppHeader";
+import { QueryProvider } from "@/shared/providers/QueryProvider";
 
 const NanumSquare = localFont({
   src: [
@@ -32,8 +33,10 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body className={NanumSquare.className}>
-        <AppHeader />
-        {children}
+        <QueryProvider>
+          <AppHeader />
+          {children}
+        </QueryProvider>
       </body>
     </html>
   );
