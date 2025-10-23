@@ -8,7 +8,7 @@ export default async function ItemDetail({
   params: Promise<{ itemId: string }>;
 }) {
   const { itemId } = await params;
-  const item = await itemsApi.getItem(parseInt(itemId));
+  const item = await itemsApi.getItem(Number(itemId));
 
   return (
     <main className={`pageContainer ${styles.container}`}>

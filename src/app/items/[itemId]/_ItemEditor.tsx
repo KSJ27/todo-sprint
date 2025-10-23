@@ -1,5 +1,6 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import DeleteItemButton from "@/features/items/components/DeleteItemButton";
@@ -8,6 +9,7 @@ import UpdateItemButton from "@/features/items/components/UpdateItemButton";
 import UploadImageInput from "@/features/items/components/UploadImageInput";
 import { type Item, imagesApi, itemsApi } from "@/lib/api";
 import { paths } from "@/lib/paths";
+import { itemKeys } from "@/shared/hooks/useItems";
 import CheckboxCheckedIcon from "@/shared/icons/CheckboxCheckedIcon";
 import CheckboxUncheckedIcon from "@/shared/icons/CheckboxUncheckedIcon";
 import ImageIcon from "@/shared/icons/ImageIcon";
@@ -19,6 +21,7 @@ interface ItemEditorProps {
 
 export default function ItemEditor({ item }: ItemEditorProps) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [name, setName] = useState(item.name);
   const [isCompleted, setIsCompleted] = useState(item.isCompleted);
   const [memo, setMemo] = useState(item.memo);
@@ -52,12 +55,24 @@ export default function ItemEditor({ item }: ItemEditorProps) {
         imageUrl = uploadResponse.url;
       }
 
-      await itemsApi.updateItem(item.id, {
+      const updatedItem = await itemsApi.updateItem(item.id, {
         name,
         memo,
         imageUrl,
         isCompleted,
       });
+
+      queryClient.setQueryData(
+        itemKeys.list(),
+        (oldItems: Item[] | undefined) => {
+          if (!oldItems) return oldItems;
+          return oldItems.map((oldItem) =>
+            oldItem.id === item.id ? updatedItem : oldItem
+          );
+        }
+      );
+
+      queryClient.setQueryData(itemKeys.detail(item.id), updatedItem);
 
       router.push(paths.home);
     } catch (error) {
@@ -77,6 +92,16 @@ export default function ItemEditor({ item }: ItemEditorProps) {
     setIsLoading(true);
     try {
       await itemsApi.deleteItem(item.id);
+
+      queryClient.setQueryData(
+        itemKeys.list(),
+        (oldItems: Item[] | undefined) => {
+          if (!oldItems) return oldItems;
+          return oldItems.filter((oldItem) => oldItem.id !== item.id);
+        }
+      );
+
+      queryClient.removeQueries({ queryKey: itemKeys.detail(item.id) });
 
       router.push(paths.home);
     } catch (error) {
